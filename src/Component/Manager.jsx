@@ -9,9 +9,8 @@ const Manager = () => {
     const [passwordArray, setpasswordArray] = useState([]);
 
     const getPassword = async () => {
-      let req = await fetch("http://localhost:3000/") ;
+        let req = await fetch("http://localhost:3000/") ;
         let passwords = await req.json();
-        console.log(passwords);
         setpasswordArray((passwords))
     }
     
@@ -27,7 +26,6 @@ const Manager = () => {
         if(form.site.length > 3 && form.username.length > 3 && form.password.length > 3){
         setpasswordArray([...passwordArray, {...form, id: uuidv4()}])
         let res = await fetch("http://localhost:3000/", {method: "POST", headers:{"content-type": "application/json"}, body: JSON.stringify({...form, id: uuidv4()}) });
-        console.log([...passwordArray, form]);
         setForm({site:"", username:"", password:""})
         toast('Password Saved!',{
             position: "top-right",
